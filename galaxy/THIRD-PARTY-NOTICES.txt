@@ -1,0 +1,77 @@
+Galaxy — Third-party notices and attributions
+=============================================
+
+This wallpaper combines two real-time black hole renderers. The integration
+adds a shared settings panel, automatic switching, camera roll and color
+controls. Each renderer retains its original MIT license below.
+
+1. Schwarzschild renderer (WebGL2)
+---------------------------------
+Project: black-hole by Vincent Wesley (Vin's Atelier)
+Source: https://github.com/vincentwesley/black-hole/tree/405eb60fba641ef474e465552a2945c414d04157
+Adapted components: ray tracing, camera, physics, rendering and star data.
+The original credits card, character artwork, brand logo and fonts are excluded.
+
+MIT License
+
+Copyright (c) 2026 Vincent Wesley (Vin's Atelier)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+2. Kerr renderer (WebGPU)
+-------------------------
+Project: web-blackhole by theanandprasad
+Source: https://github.com/theanandprasad/web-blackhole/tree/c39e562cdd66c3272ef12bf14130b4130e17e49a
+Adapted components: Kerr geodesic integration, camera, accretion disk,
+procedural sky and post-processing.
+
+MIT License
+
+Copyright (c) 2026 theanandprasad
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+3. Astronomical data used in the WebGL2 renderer
+-----------------------------------------------
+Star catalogue: Yale Bright Star Catalogue, 5th Revised Edition.
+D. Hoffleit and W. H. Warren Jr. (1991), CDS V/50, NASA ADC.
+https://cdsarc.cds.unistra.fr/viz-bin/cat/V/50
+
+Milky Way: Deep Star Maps 2020, NASA/Goddard Space Flight Center
+Scientific Visualization Studio. Gaia DR2: ESA/Gaia/DPAC.
+https://svs.gsfc.nasa.gov/4851/
+
+The catalogue and Milky Way data were converted by Vincent Wesley.
+https://github.com/vincentwesley/black-hole/blob/405eb60fba641ef474e465552a2945c414d04157/CREDITS.md
