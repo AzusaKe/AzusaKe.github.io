@@ -1199,15 +1199,10 @@ fn shadeDisk(hit: vec4f, fp: f32, mu: f32) -> vec4f {
   let lr = log(r);
   let W = 1.0 / (pow(r, 1.5) + a);
   let dW = 1.5 * sqrt(r) * W * W;   // |dOmega/dr|
-  // restart period: a fixed fraction of the local orbital period, so every ring flows the
-  // same fraction of an orbit before it is crossfaded (bounded winding at every radius)
-  let period = F.disk2.z * TAU / W;
-  let t = F.bh4.z;
 
-  // Gas texture advected with the local Keplerian angular velocity. Differential rotation
-  // shears it into spirals; two flow-map layers restarted half a period apart keep the
-  // winding bounded, crossfaded with variance-preserving weights. A layer's cycle index
-  // changes exactly where its weight is zero, so the radius-dependent period leaves no seam.
+  let period = F.disk2.z;
+  let t = F.bh4.z;
+  let epoch = i32(F.extra.w);
   var tex = 0.0;
   var gapN = 0.0;
   var clump = 0.0;
@@ -1215,9 +1210,9 @@ fn shadeDisk(hit: vec4f, fp: f32, mu: f32) -> vec4f {
   let layers = select(2, 0, F.disk2.x <= 0.0 && F.disk2.y <= 0.0);
   for (var j = 0; j < layers; j++) {
     let ph = t / period + f32(j) * 0.5;
-    let cyc = floor(ph);
+    let cyc = (epoch + i32(floor(ph))) & 1048575;
     let tj = fract(ph) * period;
-    let wj = 1.0 - abs(2.0 * fract(ph) - 1.0);
+    let wj = smoothstep(0.0, 1.0, 1.0 - abs(2.0 * fract(ph) - 1.0));
     let ang = phi - W * tj + f32(j) * 1.3;
     let N0 = 12;     // azimuthal periods of the lowest octave around the disk
     let kR = 8.0;    // radial noise frequency (per e-fold in r)
@@ -1827,7 +1822,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
     // 0 normal, 1 redshift map, 2 integration steps
   };
   var SPEED_M_PER_S = 25;
-  var FLOW_PERIOD = 0.5;
+  var FLOW_PERIOD = 48;
   var TAA_BLEND = 0.2;
   function fail(msg) {
     throw Error(msg);
@@ -2111,7 +2106,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
       d2.set([bh.a, bh.rH, bh.rCap, bh.rIn], 28);
       d2.set([bh.rOut, rEsc, P.stepK, STEP.kr], 32);
       d2.set([STEP.maxSteps, bh.rPh[0], bh.rPh[1], STEP.kMax2], 36);
-      d2.set([bh.xi[0], bh.xi[1], timeM, weight], 40);
+      d2.set([bh.xi[0], bh.xi[1], timeM % FLOW_PERIOD, weight], 40);
       d2.set([P.tPeak, P.doppler, Math.pow(2, P.diskEV), P.opacity], 44);
       d2.set([P.turbulence, P.gaps, FLOW_PERIOD, P.view], 48);
       d2.set([P.stars, P.milkyWay, 2 * tanY / canvas.height, farRadius(bh.rOut)], 52);
@@ -2126,7 +2121,7 @@ fn main(@builtin(global_invocation_id) id: vec3u) {
       bloomCap[2] = 1;
       bloomCap[3] = 1.5 / Math.pow(2, P.exposure);
       if (bloomUBOs[0]) device.queue.writeBuffer(bloomUBOs[0], 0, bloomCap);
-      d2.set([P.limb, frameDt, movedThisFrame ? 1 : 0, 0], 76);
+      d2.set([P.limb, frameDt, movedThisFrame ? 1 : 0, Math.floor(timeM / FLOW_PERIOD) % 1048576], 76);
       device.queue.writeBuffer(frameUBO, 0, d2);
       dispData.set([canvas.width, canvas.height, srgbEncode, 0]);
       device.queue.writeBuffer(dispUBO, 0, dispData);
